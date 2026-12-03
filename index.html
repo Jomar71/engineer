@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#030712">
-  <title>AI Engineer Tracker | Bitácora de entrenamiento</title>
+  <title>AI Engineer Tracker | Plan, ruta exprés y certificados</title>
   <script>
     (function () {
       var guardado = null;
@@ -15,10 +15,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <div class="neural-bg" aria-hidden="true">
+    <canvas id="neural-canvas" class="neural-canvas"></canvas>
     <span class="neural-node neural-node--1"></span>
     <span class="neural-node neural-node--2"></span>
     <span class="neural-node neural-node--3"></span>
@@ -42,9 +43,9 @@
 
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#progreso">Progreso</a>
-        <a href="#trimestres">Trimestres</a>
-        <a href="#pensum">Pensum</a>
-        <a href="#respaldo">Respaldo</a>
+        <a href="#ruta" data-switch-view="ruta">Ruta exprés</a>
+        <a href="#certificados" data-switch-view="certificados">Certificados</a>
+        <a href="#pensum" data-switch-view="pensum">Pensum</a>
       </nav>
 
       <div class="masthead-actions">
@@ -64,23 +65,23 @@
         <div class="hero-copy">
           <span class="hero-badge">
             <span class="status-dot" aria-hidden="true"></span>
-            44 semanas · 11 meses · Proyecto en producción
+            Ruta exprés de 4 sprints · 9 credenciales sin pago · 44 semanas
           </span>
           <h1 class="hero-title">
             Forja tu carrera como <span class="hero-title-accent">AI Engineer</span>
           </h1>
           <p class="hero-subtitle">
-            Tu bitácora de entrenamiento de alto rigor: fundamentos de ML, APIs con FastAPI y Docker,
-            arquitecturas RAG con agentes y despliegue en producción con inglés técnico en paralelo.
+            De HTML, CSS y JS a producción con IA: Python, LLMs con salida estructurada, FastAPI, Neon,
+            Docker, RAG con evaluación y agentes. Arranca por la ruta exprés y suma certificados gratuitos en el camino.
           </p>
           <div class="hero-cta">
-            <a href="#pensum" class="btn btn-primary">
-              Explorar pensum
+            <a href="#ruta" class="btn btn-primary" data-switch-view="ruta">
+              Empezar ruta exprés
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M5 12h14M13 5l7 7-7 7"></path>
               </svg>
             </a>
-            <a href="#respaldo" class="btn btn-secondary">Respaldar progreso</a>
+            <a href="#certificados" class="btn btn-secondary" data-switch-view="certificados">Certificados gratis</a>
           </div>
         </div>
 
@@ -93,14 +94,26 @@
             </div>
             <div class="run-pct-wrap">
               <span id="progress-pct" class="run-pct">0%</span>
-              <span class="run-pct-label">del plan completado</span>
+              <span class="run-pct-label">del pensum completado</span>
             </div>
-            <p class="run-note">Cada bloque representa una semana. Se ilumina al marcarla como completada.</p>
 
-            <div id="progress-ribbon" class="ribbon" role="img" aria-label="Mapa de progreso del plan"></div>
+            <div class="telemetry-pills" aria-label="Resumen rápido de ruta exprés y certificados gratuitos">
+              <button type="button" class="telemetry-pill" data-switch-view="ruta">
+                <span class="telemetry-pill-label">Ruta exprés</span>
+                <strong id="hero-ruta-progress" class="telemetry-pill-val">0 / 4</strong>
+              </button>
+              <button type="button" class="telemetry-pill telemetry-pill-alt" data-switch-view="certificados">
+                <span class="telemetry-pill-label">Certs sin pago</span>
+                <strong id="hero-certs-free" class="telemetry-pill-val">0 / 9</strong>
+              </button>
+            </div>
+
+            <p class="run-note">Haz clic en cualquier bloque para saltar directo a esa semana del pensum.</p>
+
+            <div id="progress-ribbon" class="ribbon" role="group" aria-label="Mapa interactivo de progreso del plan"></div>
 
             <div class="ribbon-legend" aria-hidden="true">
-              <span class="legend-item"><i class="legend-dot t1"></i>Fundamentos</span>
+              <span class="legend-item"><i class="legend-dot t1"></i>Python + ML</span>
               <span class="legend-item"><i class="legend-dot t2"></i>Backend</span>
               <span class="legend-item"><i class="legend-dot t3"></i>RAG y agentes</span>
               <span class="legend-item"><i class="legend-dot t4"></i>Producción</span>
@@ -117,99 +130,222 @@
           <div class="metric"><span id="weeks-done" class="metric-value">0 / 44</span><span class="metric-label">Semanas completadas</span></div>
           <div class="metric"><span id="hours-total" class="metric-value">0 h</span><span class="metric-label">Horas técnicas</span></div>
           <div class="metric"><span id="streak" class="metric-value">0</span><span class="metric-label">Racha activa</span></div>
-          <div class="metric metric-english"><span id="english-weeks-done" class="metric-value">0 / 20</span><span class="metric-label">Inglés paralelo</span></div>
+          <div class="metric metric-english"><span id="english-weeks-done" class="metric-value">0 / 24</span><span class="metric-label">Inglés paralelo</span></div>
           <div class="metric metric-english"><span id="english-hours-total" class="metric-value">0 h</span><span class="metric-label">Horas de inglés</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Featured Trimesters Grid -->
-    <section class="trimesters-overview" id="trimestres" aria-label="Resumen de trimestres">
+    <!-- Workspace View Switcher -->
+    <section class="workspace-nav-wrap" aria-label="Selector de vista">
       <div class="container">
-        <header class="section-header">
-          <span class="section-eyebrow">Arquitectura del plan</span>
-          <h2 class="section-title">Cuatro trimestres de formación intensiva</h2>
-          <p class="section-desc">Haz clic en cualquier trimestre para filtrar el pensum de inmediato.</p>
-        </header>
-
-        <div class="trimesters-grid">
-          <button type="button" class="tri-card glass t1" data-jump-trimester="1">
-            <span class="tri-card-tag">T1 · Meses 1–3</span>
-            <h3 class="tri-card-title">Fundamentos de IA y ML</h3>
-            <p class="tri-card-desc">AI-900, IBM ML, regresión, clasificación, clustering y recomendadores.</p>
+        <div class="workspace-tabs glass" id="workspace-tabs" role="tablist" aria-label="Secciones del tracker">
+          <button type="button" class="workspace-tab" role="tab" data-view="ruta" aria-selected="true">
+            <span>Ruta exprés</span>
+            <span class="tab-pill">4 sprints</span>
           </button>
-
-          <button type="button" class="tri-card glass t2" data-jump-trimester="2">
-            <span class="tri-card-tag">T2 · Meses 4–6</span>
-            <h3 class="tri-card-title">Backend, APIs y Docker</h3>
-            <p class="tri-card-desc">FastAPI, Neon, Docker, testing automatizado y despliegue en la nube.</p>
+          <button type="button" class="workspace-tab" role="tab" data-view="certificados" aria-selected="false">
+            <span>Certificados</span>
+            <span class="tab-pill">9 gratis</span>
           </button>
-
-          <button type="button" class="tri-card glass t3" data-jump-trimester="3">
-            <span class="tri-card-tag">T3 · Meses 7–9</span>
-            <h3 class="tri-card-title">RAG y agentes</h3>
-            <p class="tri-card-desc">Embeddings, pgvector, evaluación RAG, Hugging Face Agents y LangGraph.</p>
+          <button type="button" class="workspace-tab" role="tab" data-view="pensum" aria-selected="false">
+            <span>Pensum completo</span>
+            <span class="tab-pill">44 sem.</span>
           </button>
-
-          <button type="button" class="tri-card glass t4" data-jump-trimester="4">
-            <span class="tri-card-tag">T4 · Meses 10–11</span>
-            <h3 class="tri-card-title">Producción y capstone</h3>
-            <p class="tri-card-desc">LangSmith, CI/CD con GitHub Actions, arquitectura y proyecto final.</p>
+          <button type="button" class="workspace-tab" role="tab" data-view="all" aria-selected="false">
+            <span>Ver todo</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Curriculum / Tracker -->
-    <div class="container curriculum-wrap" id="pensum">
-      <section class="controls glass" role="search" aria-label="Buscar y filtrar el plan">
-        <div class="controls-row">
-          <div class="search-box">
-            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-            <label class="sr-only" for="search-input">Buscar temas, recursos, notas o inglés</label>
-            <input id="search-input" type="search" placeholder="Buscar tema, recurso, nota, inglés…" autocomplete="off" spellcheck="false" aria-describedby="search-status">
-            <button type="button" id="search-clear" class="search-clear" aria-label="Limpiar búsqueda" hidden>×</button>
-          </div>
-          <span id="search-status" class="search-status" role="status" aria-live="polite">44 semanas</span>
-        </div>
-        <div class="filters">
-          <label>Trimestre:
-            <select id="filter-trimester">
-              <option value="all">Todos</option>
-              <option value="1">T1 (1–12)</option>
-              <option value="2">T2 (13–24)</option>
-              <option value="3">T3 (25–36)</option>
-              <option value="4">T4 (37–44)</option>
-            </select>
-          </label>
-          <label>Mes:
-            <select id="filter-month">
-              <option value="all">Todos</option>
-              <option value="1">Mes 1 (sem. 1–4)</option>
-              <option value="2">Mes 2 (sem. 5–8)</option>
-              <option value="3">Mes 3 (sem. 9–12)</option>
-              <option value="4">Mes 4 (sem. 13–16)</option>
-              <option value="5">Mes 5 (sem. 17–20)</option>
-              <option value="6">Mes 6 (sem. 21–24)</option>
-              <option value="7">Mes 7 (sem. 25–28)</option>
-              <option value="8">Mes 8 (sem. 29–32)</option>
-              <option value="9">Mes 9 (sem. 33–36)</option>
-              <option value="10">Mes 10 (sem. 37–40)</option>
-              <option value="11">Mes 11 (sem. 41–44)</option>
-            </select>
-          </label>
-          <label>Estado:
-            <select id="filter-status">
-              <option value="all">Todas</option>
-              <option value="done">Completadas</option>
-              <option value="pending">Pendientes</option>
-            </select>
-          </label>
-        </div>
-      </section>
+    <!-- View 1: Ruta Exprés -->
+    <section class="fast-section view-panel" id="ruta" data-panel="ruta" aria-labelledby="ruta-title">
+      <div class="container">
+        <header class="section-header fast-header">
+          <span class="section-eyebrow">Camino más corto · Modo acelerado</span>
+          <h2 id="ruta-title" class="section-title">Cuatro sprints para llegar al portafolio</h2>
+          <p class="section-desc">
+            Calcula 6–8 h al día (o estira cada bloque a 2 semanas si estudias 3 h/día).
+            Regla de oro: <strong>70% construir</strong>, <strong>20% explicar decisiones</strong> y <strong>10% cursos</strong>.
+          </p>
+        </header>
 
-      <section id="weeks-list" class="weeks-list"></section>
-    </div>
+        <div class="fast-callout glass">
+          <div class="fast-callout-badge">Perfil completo AI Engineer</div>
+          <p>
+            Empieza aquí en lugar del plan lineal de 44 semanas: vas directo de <strong>Python + LLM</strong> a
+            <strong>FastAPI + Neon + async + Docker</strong>, luego <strong>RAG + evaluación + seguridad</strong> y finalmente
+            <strong>Agentes + MCP + control de costes + UI streaming (SSE)</strong>, acompañado de <strong>inglés para desarrolladores</strong> en paralelo.
+          </p>
+        </div>
+
+        <div class="track-panel glass">
+          <div class="panel-head">
+            <div>
+              <span class="panel-eyebrow">Sprint de 4 bloques</span>
+              <h3 class="panel-title">Ruta exprés</h3>
+            </div>
+            <span id="ruta-count" class="panel-count" role="status" aria-live="polite">0 / 4</span>
+          </div>
+          <div id="ruta-list" class="sprint-list sprint-grid"></div>
+          <p class="panel-foot">Marca un bloque solo cuando el entregable esté publicado y probado en tu repositorio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: Certificados -->
+    <section class="cert-section view-panel is-hidden" id="certificados" data-panel="certificados" aria-labelledby="cert-title">
+      <div class="container">
+        <header class="section-header fast-header">
+          <span class="section-eyebrow">Credenciales verificadas</span>
+          <h2 id="cert-title" class="section-title">Certificados gratuitos y exámenes opcionales</h2>
+          <p class="section-desc">
+            Prioriza las credenciales sin pago que respaldan tu código: <strong>Hugging Face Agents</strong>,
+            <strong>Microsoft Applied Skills (IA)</strong>, <strong>freeCodeCamp Python</strong>,
+            <strong>Relational Databases</strong> e inglés técnico.
+          </p>
+        </header>
+
+        <div class="cert-panel glass">
+          <div class="panel-head">
+            <div>
+              <span class="panel-eyebrow">Seguimiento de credenciales</span>
+              <h3 class="panel-title">Certificados y badges</h3>
+            </div>
+            <span id="cert-count" class="panel-count" role="status" aria-live="polite">0 / 16</span>
+          </div>
+          <div class="cert-filters" role="group" aria-label="Filtrar certificados">
+            <button type="button" class="cert-filter" data-cert-filter="gratis" aria-pressed="true">Sin pago (9)</button>
+            <button type="button" class="cert-filter" data-cert-filter="all" aria-pressed="false">Todos (16)</button>
+            <button type="button" class="cert-filter" data-cert-filter="pago" aria-pressed="false">De pago (7)</button>
+          </div>
+          <div id="cert-list" class="cert-list cert-grid"></div>
+          <p class="panel-foot">Los exámenes de pago son opcionales: no compres ninguno antes de tener tu repositorio desplegado y tus certificados gratuitos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: Pensum completo (44 semanas) -->
+    <section class="pensum-section view-panel is-hidden" id="pensum" data-panel="pensum" aria-label="Pensum completo de 44 semanas">
+      <div class="trimesters-overview" id="trimestres">
+        <div class="container">
+          <header class="section-header">
+            <span class="section-eyebrow">Arquitectura completa</span>
+            <h2 class="section-title">Cuatro trimestres, de tu base JS al capstone</h2>
+            <p class="section-desc">Haz clic en cualquier trimestre para filtrar el pensum de inmediato.</p>
+          </header>
+
+          <div class="trimesters-grid">
+            <button type="button" class="tri-card glass t1" data-jump-trimester="1">
+              <div class="tri-card-top">
+                <span class="tri-card-tag">T1 · Meses 1–3</span>
+                <span class="tri-card-progress" data-tri-progress="1">0/12</span>
+              </div>
+              <h3 class="tri-card-title">Python, IA y ML</h3>
+              <p class="tri-card-desc">De JS a Python, fundamentos LLM, AI-901, regresión, clasificación y recomendadores.</p>
+              <span class="tri-card-bar" aria-hidden="true"><i data-tri-bar="1"></i></span>
+            </button>
+
+            <button type="button" class="tri-card glass t2" data-jump-trimester="2">
+              <div class="tri-card-top">
+                <span class="tri-card-tag">T2 · Meses 4–6</span>
+                <span class="tri-card-progress" data-tri-progress="2">0/12</span>
+              </div>
+              <h3 class="tri-card-title">Backend, APIs y Docker</h3>
+              <p class="tri-card-desc">FastAPI, Neon, Docker, testing automatizado y despliegue en la nube.</p>
+              <span class="tri-card-bar" aria-hidden="true"><i data-tri-bar="2"></i></span>
+            </button>
+
+            <button type="button" class="tri-card glass t3" data-jump-trimester="3">
+              <div class="tri-card-top">
+                <span class="tri-card-tag">T3 · Meses 7–9</span>
+                <span class="tri-card-progress" data-tri-progress="3">0/12</span>
+              </div>
+              <h3 class="tri-card-title">RAG y agentes</h3>
+              <p class="tri-card-desc">Embeddings, pgvector, evaluación RAG, Hugging Face Agents, LangGraph y seguridad LLM.</p>
+              <span class="tri-card-bar" aria-hidden="true"><i data-tri-bar="3"></i></span>
+            </button>
+
+            <button type="button" class="tri-card glass t4" data-jump-trimester="4">
+              <div class="tri-card-top">
+                <span class="tri-card-tag">T4 · Meses 10–11</span>
+                <span class="tri-card-progress" data-tri-progress="4">0/8</span>
+              </div>
+              <h3 class="tri-card-title">Producción y capstone</h3>
+              <p class="tri-card-desc">LangSmith, CI/CD, decisiones de arquitectura y capstone desplegado con caso de estudio.</p>
+              <span class="tri-card-bar" aria-hidden="true"><i data-tri-bar="4"></i></span>
+            </button>
+          </div>
+
+          <details class="plan-rationale">
+            <summary>¿Por qué este orden?</summary>
+            <ol>
+              <li><strong>Python y LLM primero:</strong> vienes de JS; necesitas el lenguaje y la interfaz con modelos antes de cualquier framework.</li>
+              <li><strong>ML clásico después (opcional en ruta exprés):</strong> métricas, validación y modelos simples dan criterio para decidir cuándo un LLM aporta valor.</li>
+              <li><strong>Backend en tercero:</strong> una API probada, dockerizada y desplegada convierte experimentos en productos.</li>
+              <li><strong>RAG y agentes al final:</strong> la complejidad se añade sobre una base desplegable, no antes.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+
+      <!-- Interactive Curriculum / Tracker -->
+      <div class="container curriculum-wrap">
+        <section class="controls glass" role="search" aria-label="Buscar y filtrar el plan">
+          <div class="controls-row">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <label class="sr-only" for="search-input">Buscar temas, recursos, notas o inglés</label>
+              <input id="search-input" type="search" placeholder="Buscar tema, recurso, nota, inglés…" autocomplete="off" spellcheck="false" aria-describedby="search-status">
+              <button type="button" id="search-clear" class="search-clear" aria-label="Limpiar búsqueda" hidden>×</button>
+            </div>
+            <span id="search-status" class="search-status" role="status" aria-live="polite">44 semanas</span>
+            <div class="quick-actions" role="group" aria-label="Accesos rápidos">
+              <button type="button" id="jump-next" class="quick-btn quick-btn-primary" title="Limpia filtros y resalta la primera semana pendiente">Ir a mi semana</button>
+              <button type="button" id="quick-pending" class="quick-btn" aria-pressed="false" title="Muestra solo las semanas pendientes">Solo pendientes</button>
+              <button type="button" id="toggle-expand-all" class="quick-btn" aria-pressed="false" title="Expande o compacta todas las semanas visibles">Expandir todo</button>
+            </div>
+          </div>
+          <div class="filters">
+            <label>Trimestre:
+              <select id="filter-trimester">
+                <option value="all">Todos</option>
+                <option value="1">T1 (1–12)</option>
+                <option value="2">T2 (13–24)</option>
+                <option value="3">T3 (25–36)</option>
+                <option value="4">T4 (37–44)</option>
+              </select>
+            </label>
+            <label>Mes:
+              <select id="filter-month">
+                <option value="all">Todos</option>
+                <option value="1">Mes 1 (sem. 1–4)</option>
+                <option value="2">Mes 2 (sem. 5–8)</option>
+                <option value="3">Mes 3 (sem. 9–12)</option>
+                <option value="4">Mes 4 (sem. 13–16)</option>
+                <option value="5">Mes 5 (sem. 17–20)</option>
+                <option value="6">Mes 6 (sem. 21–24)</option>
+                <option value="7">Mes 7 (sem. 25–28)</option>
+                <option value="8">Mes 8 (sem. 29–32)</option>
+                <option value="9">Mes 9 (sem. 33–36)</option>
+                <option value="10">Mes 10 (sem. 37–40)</option>
+                <option value="11">Mes 11 (sem. 41–44)</option>
+              </select>
+            </label>
+            <label>Estado:
+              <select id="filter-status">
+                <option value="all">Todas</option>
+                <option value="done">Completadas</option>
+                <option value="pending">Pendientes</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section id="weeks-list" class="weeks-list"></section>
+      </div>
+    </section>
   </main>
 
   <footer class="footer" id="respaldo">
@@ -234,10 +370,10 @@
 
       <div class="footer-bottom">
         <p>Tu progreso se guarda localmente en este navegador. Descarga una copia JSON cuando quieras respaldarlo.</p>
-        <p>44 semanas · 20 bloques de inglés · Sin dependencias</p>
+        <p>44 semanas · 24 bloques de inglés · Sin dependencias</p>
       </div>
     </div>
   </footer>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
