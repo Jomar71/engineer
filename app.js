@@ -1329,9 +1329,8 @@ function inicializarEfectosTech() {
         return;
       }
       ctx.clearRect(0, 0, ancho, alto);
-      const oscuro = document.documentElement.dataset.theme === "dark";
-      const c1 = oscuro ? "0, 240, 255" : "2, 132, 199";
-      const c2 = oscuro ? "139, 92, 246" : "124, 58, 237";
+      const base = "167, 176, 190"; // neutro
+      const accent = "47, 107, 255";  // #2F6BFF solo interacci?n cursor
       const distNodo = 135;
       const distMouse = 185;
 
@@ -1356,7 +1355,7 @@ function inicializarEfectosTech() {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(pointer.x, pointer.y);
-            ctx.strokeStyle = `rgba(${n.alt ? c2 : c1}, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(${accent}, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -1370,7 +1369,7 @@ function inicializarEfectosTech() {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(${c1}, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(${base}, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 0.85;
             ctx.stroke();
           }
@@ -1378,7 +1377,8 @@ function inicializarEfectosTech() {
 
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${n.alt ? c2 : c1}, ${oscuro ? 0.65 : 0.42})`;
+        const near = pointer.active && Math.hypot(pointer.x - n.x, pointer.y - n.y) < distMouse;
+        ctx.fillStyle = near ? `rgba(${accent}, 0.55)` : `rgba(${base}, 0.32)`;
         ctx.fill();
       }
 

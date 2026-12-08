@@ -1,14 +1,14 @@
 # MEMORY.md
 
 ## Estado actual
-- App estática funcionando (`?v=9`): 44 semanas, 4 trimestres, 24 bloques de inglés, 4 sprints exprés y 16 credenciales (9 sin pago, 7 de pago).
+- App estática funcionando (`?v=13`): 44 semanas, 4 trimestres, 24 bloques de inglés, 4 sprints exprés y 16 credenciales (9 sin pago, 7 de pago).
 - Persistencia en localStorage (`ai-engineer-tracker`) con toggles/horas/notas por semana y mapas booleanos de ruta exprés y certificados; tema en `ai-engineer-tema` (`dark` por defecto) y pestaña activa en `ai-engineer-vista` (`ruta` por defecto).
 - Interfaz organizada por pestañas (`Ruta exprés`, `Certificados`, `Pensum completo`, `Ver todo`), tarjetas de semana colapsables (solo la primera pendiente abierta por defecto + botón `Expandir todo`/`Compactar todo`) y cinta de 44 bloques clicable.
 - Hero con telemetría conectada a Ruta exprés (`0 / 4`) y Certificados sin pago (`0 / 9`); tarjetas de trimestre con progreso y barra visual; filtro de certificados inicia en `Sin pago (9)` con etiquetas de prioridad.
-- Rediseño Deep Space Blue + neón cian/violeta, glassmorphism, red neuronal interactiva en `<canvas>` (`#neural-canvas`) que conecta sinapsis al cursor, spotlight reactivo + micro-inclinación 3D delegados en tarjetas, escaneo HUD y pulso en `.status-dot`, contraste mejorado en modo oscuro (`--ink-3: #8b9bb4`), copia/restauración JSON en el pie.
+- Paleta Deep Teal (activa): `#062C30/#0B6B6E/#0FA3A8/#2ED4C7/#82ECE4/#D9FAF6` aplicada a tokens en `styles.css` (light + dark), glassmorphism, red neuronal interactiva en `<canvas>` (`#neural-canvas`) que conecta sinapsis al cursor, spotlight reactivo + micro-inclinación 3D delegados en tarjetas, escaneo HUD y pulso en `.status-dot`, copia/restauración JSON en el pie.
 
 ## Decisiones importantes
-- **Sin dependencias ni bundler**: SPA de `index.html` + `app.js` clásico + `styles.css`, cache bust `?v=9`.
+- **Sin dependencias ni bundler**: SPA de `index.html` + `app.js` clásico + `styles.css`, cache bust `?v=13`.
 - **`SEED` como única fuente de verdad** de las 44 semanas; mes derivado con `Math.ceil(id / 4)`, sin campo `mes`.
 - **`RECURSOS[id]` sobrescribe** `SEED.link`; el fallback solo aplica si no hay entrada.
 - **`normalizarEstado` reconstruye** semanas y mapas globales; al añadir estado hay que tocar `crearEstadoBase()`/`ESTADO_INICIAL` y `normalizarEstado`.
